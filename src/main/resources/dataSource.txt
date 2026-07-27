@@ -1,0 +1,3 @@
+C001|ACC-1001|Primary customer account
+C002|ACC-1002|Secondary customer account
+C003|ACC-1003|VIP customer account
