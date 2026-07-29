@@ -1,11 +1,12 @@
-package com.customer.portal.dto;
-
-import com.customer.portal.entity.CustomerRecord;
+package com.customer.portal.transaction.dto;
 
 import java.time.Instant;
+import java.util.UUID;
 
-public record CustomerRecordDto(
-        Long id,
+import com.customer.portal.transaction.entity.Transaction;
+
+public record TransactionDto(
+        UUID id,
         String accountNumber,
         String trxAmount,
         String description,
@@ -14,10 +15,9 @@ public record CustomerRecordDto(
         String customerId,
         Long version,
         Instant createdAt,
-        Instant updatedAt
-) {
-    public static CustomerRecordDto from(CustomerRecord entity) {
-        return new CustomerRecordDto(
+        Instant updatedAt) {
+    public static TransactionDto from(Transaction entity) {
+        return new TransactionDto(
                 entity.getId(),
                 entity.getAccountNumber(),
                 entity.getTrxAmount(),
@@ -27,7 +27,6 @@ public record CustomerRecordDto(
                 entity.getCustomerId(),
                 entity.getVersion(),
                 entity.getCreatedAt(),
-                entity.getUpdatedAt()
-        );
+                entity.getUpdatedAt());
     }
 }
